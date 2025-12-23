@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Você, Lizaa 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #1b1b2f, #0f0f14);
+      color: #e6e6eb;
+      overflow-x: hidden;
+    }
+
+    header {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      color: #ff7eb3;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    section {
+      padding: 90px 20px;
+      background: #14141f;
+      position: relative;
+      z-index: 2;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .container h2 {
+      font-size: 2.4rem;
+      margin-bottom: 30px;
+      color: #ff7eb3;
+    }
+
+    .container p {
+      font-size: 1.15rem;
+      line-height: 1.9;
+      text-align: justify;
+    }
+
+    /* CONTADOR */
+    #contador {
+      margin-top: 30px;
+      font-size: 1.8rem;
+      color: #ff9fcf;
+      text-align: center;
+    }
+
+    /* GALERIA */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 18px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.6);
+      transition: transform 0.4s ease;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    /* CORAÇÕES */
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff7eb3;
+      animation: fall linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh) scale(1); opacity: 1; }
+      100% { transform: translateY(110vh) scale(0.5); opacity: 0; }
+    }
+
+    /* PLAYER */
+    .player {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #1e1e2e;
+      border-radius: 20px;
+      padding: 15px 18px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.7);
+      z-index: 3;
+      width: 280px;
+    }
+
+    .play-btn {
+      font-size: 2.2rem;
+      cursor: pointer;
+      color: #ff7eb3;
+      transition: transform 0.3s ease;
+    }
+
+    .play-btn.playing {
+      transform: scale(1.15);
+    }
+
+    .progress {
+      width: 100%;
+      height: 6px;
+      background: #333;
+      border-radius: 5px;
+      margin: 12px 0;
+      cursor: pointer;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #ff7eb3;
+      border-radius: 5px;
+    }
+
+    .time {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: #ccc;
+    }
+
+    footer {
+      background: #0f0f14;
+      padding: 35px 20px;
+      text-align: center;
+      color: #ff9fcf;
+    }
+  </style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<header>
+  <div>
+    <h1>Para Você, Liza 💖</h1>
+    <p>Criei este site para que você nunca esqueça o quanto é amada.</p>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <h2>Para Você, Liza</h2>
+    <p>
+      Liza, eu quis escrever tudo isso para que, sempre que você abrir este site, você se lembre do quanto você é importante para mim. Desde o dia 11 de dezembro de 2025, cada segundo ao seu lado passou a ter mais significado. Você mudou minha forma de ver a vida, meus dias ficaram mais leves, meus sorrisos mais sinceros e meus planos passaram a ter um nome: você.
+
+      Estar com você é sentir paz mesmo no meio do caos. É encontrar abrigo em um simples abraço, é perceber que o amor mora nos detalhes — no seu olhar, no seu jeito de falar, na forma como você cuida de mim sem nem perceber. Eu admiro quem você é, admiro sua força, sua sensibilidade e tudo o que faz você ser exatamente quem é.
+
+      Eu não sei o que o futuro reserva, mas sei que quero viver cada etapa dele ao seu lado. Quero construir memórias, vencer desafios, comemorar conquistas e aprender com os dias difíceis, sempre com você segurando minha mão. Este site é só uma pequena forma de mostrar algo que palavras nunca vão conseguir explicar completamente: o quanto eu te amo.
+
+      Se algum dia você duvidar do meu sentimento, volte aqui, leia com calma e lembre-se: você é, e sempre será, uma das melhores partes da minha vida.
+    </p>
+
+    <div id="contador"></div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>Nossas Memórias</h2>
+    <div class="gallery">
+      <img src="https://i.imgur.com/qEXkpdU.jpeg">
+      <img src="https://i.imgur.com/S9dgVFu.jpeg">
+      <img src="https://i.imgur.com/FRpgw76.jpeg">
+      <img src="https://i.imgur.com/2jzCGwN.jpeg">
+      <img src="https://i.imgur.com/qIxfmwj.jpeg">
+      <img src="https://i.imgur.com/bYVEelY.jpeg">
+      <img src="https://i.imgur.com/LeVulUA.jpeg">
+      <img src="https://i.imgur.com/TAHTLc6.jpeg">
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Feito com amor 💕 — Para sempre eu e você, Liza</p>
+</footer>
+
+<!-- PLAYER -->
+<div class="player">
+  <div class="play-btn" id="playBtn">▶</div>
+  <div class="progress" id="progress">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+  <div class="time">
+    <span id="current">0:00</span>
+    <span id="duration">2:46</span>
+  </div>
+</div>
+
+<audio id="audio" src="musicas/musica.mp3.mp3" autoplay loop></audio>
+
+<script>
+  /* CONTADOR */
+  function calcularTempo() {
+    const inicio = new Date('2025-12-11T00:00:00');
+    const agora = new Date();
+    if (agora < inicio) return;
+
+    let diff = agora - inicio;
+    const s = Math.floor(diff / 1000);
+    const m = Math.floor(s / 60);
+    const h = Math.floor(m / 60);
+    const d = Math.floor(h / 24);
+
+    const anos = Math.floor(d / 365);
+    const meses = Math.floor((d % 365) / 30);
+    const dias = (d % 365) % 30;
+    const horas = h % 24;
+    const minutos = m % 60;
+    const segundos = s % 60;
+
+    document.getElementById('contador').innerText =
+      `${anos} anos, ${meses} meses, ${dias} dias, ${horas} horas, ${minutos} minutos e ${segundos} segundos juntos 💕`;
+  }
+  setInterval(calcularTempo, 1000);
+  calcularTempo();
+
+  /* CORAÇÕES */
+  setInterval(() => {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerText = '❤';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = 14 + Math.random() * 20 + 'px';
+    heart.style.animationDuration = 4 + Math.random() * 4 + 's';
+    document.getElementById('hearts').appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+  }, 300);
+
+  /* PLAYER */
+  const audio = document.getElementById('audio');
+  const playBtn = document.getElementById('playBtn');
+  const progress = document.getElementById('progress');
+  const progressBar = document.getElementById('progressBar');
+  const current = document.getElementById('current');
+  const duration = document.getElementById('duration');
+
+  audio.volume = 0.4;
+
+  playBtn.onclick = () => {
+    if (audio.paused) {
+      audio.play();
+      playBtn.textContent = '⏸';
+      playBtn.classList.add('playing');
+    } else {
+      audio.pause();
+      playBtn.textContent = '▶';
+      playBtn.classList.remove('playing');
+    }
+  };
+
+  audio.addEventListener('loadedmetadata', () => {
+    duration.textContent = format(audio.duration);
+  });
+
+  audio.addEventListener('timeupdate', () => {
+    current.textContent = format(audio.currentTime);
+    progressBar.style.width = (audio.currentTime / audio.duration) * 100 + '%';
+  });
+
+  progress.onclick = e => {
+    const width = progress.clientWidth;
+    audio.currentTime = (e.offsetX / width) * audio.duration;
+  };
+
+  function format(sec) {
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${s < 10 ? '0' + s : s}`;
+  }
+</script>
+
+</body>
+</html>
